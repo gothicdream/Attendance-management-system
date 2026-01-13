@@ -1,0 +1,283 @@
+Role:
+Act as a Senior Python Backend Engineer + System Architect.
+Design and implement a complete Employee Attendance & Management System using modern, secure, and scalable architecture.
+
+🎯 Objective
+
+Build a production-ready Employee Attendance Management System with:
+
+Secure authentication
+
+Role-based access
+
+Attendance logic automation
+
+Admin master control
+
+Streamlit dashboard
+
+FastAPI backend
+
+PostgreSQL database
+
+🛠️ Tech Stack (MANDATORY)
+
+Backend: FastAPI
+
+Frontend/Dashboard: Streamlit
+
+Auth: OAuth2 + OTP verification
+
+Database: PostgreSQL
+
+ORM: SQLAlchemy
+
+Security: JWT + password hashing
+
+Exports: Excel (.xlsx)
+
+📌 Core Attendance Shift Codes
+Code	Meaning
+P	Present
+AB	Absent
+UNSCHD	Unscheduled Leave
+NCNS	No Call No Show
+CO	Comp Off
+WFH	Work From Home
+HALF DAY	Less than 7 hrs login
+ABSCOND	Absconded Employee
+TERMINATE	Terminated
+RESIGNED	Resigned
+OFF	Weekly Off
+TRAINING	Training
+📅 Business Rules
+
+Week runs Monday → Sunday
+
+Only 2 OFF per week
+
+3 consecutive NCNS →
+
+Next 4 days auto-marked ABSCOND
+
+Rest of the month = ABSCOND
+
+If attendance marked as
+ABSCOND / TERMINATE / RESIGNED →
+All remaining days auto-carry that status.
+
+7+ hours = Full Day
+<7 hours = Half Day
+
+👥 Roles & Permissions
+Role	Permissions
+Employee	View only, punch attendance
+TL	Mark daily attendance
+Admin	Add/Edit employees, attendance
+Super Admin	Full master control
+Access Control Rules
+
+Export (.xlsx): Admin + Super Admin
+
+Employee Add/Edit: Admin + Super Admin
+
+Attendance Code Add/Edit: Super Admin only
+
+Others → View only
+
+🔐 Authentication Flow
+
+Registration
+
+Name
+
+Employee ID
+
+Official Email
+
+Password
+
+Login
+
+Email + Password
+
+OTP based verification for dashboard access
+
+OAuth2 + JWT for API security
+
+🧾 Attendance Flow
+
+Employees can punch attendance daily
+
+Each punch records:
+
+Login time
+
+Logout time
+
+Total working hours
+
+Dashboard shows:
+
+Graph of Present / Absent / Leaves
+
+If employee is:
+
+Resigned / Terminated →
+Account disabled but data retained
+
+📊 Dashboard (Streamlit)
+
+Must include:
+
+Secure login
+
+Role-based UI
+
+Attendance calendar view
+
+Monthly attendance graphs
+
+Punch In / Punch Out buttons
+
+Admin control panel
+
+Export to Excel
+
+Color-coded shift codes
+
+🗂️ Data Handling
+
+HR provides MIS Excel Sheet
+
+System must:
+
+Clean data
+
+Validate fields
+
+Map to DB schema
+
+Import employees automatically
+
+🧠 System Features to Implement
+1. Authentication Module
+
+OAuth2
+
+JWT tokens
+
+OTP verification
+
+Password hashing
+
+2. Employee Module
+
+CRUD operations
+
+Status lifecycle (Active → Resigned → Terminated)
+
+3. Attendance Engine
+
+Daily punch logic
+
+Hour calculation
+
+Auto status updates
+
+NCNS → ABSCOND automation
+
+Month carry-forward rules
+
+4. Admin Control
+
+Master override panel
+
+Edit attendance history
+
+Modify shift codes
+
+Disable users
+
+5. Export System
+
+Filter by:
+
+Date
+
+Department
+
+Employee
+
+Export to .xlsx
+
+🗄️ Database Schema (Expected)
+
+users
+
+employees
+
+roles
+
+attendance
+
+shift_codes
+
+login_logs
+
+otp_sessions
+
+audit_logs
+
+📦 Deliverables Required
+
+Complete architecture diagram
+
+API design (FastAPI routes)
+
+Database schema
+
+Streamlit UI structure
+
+Authentication flow
+
+Attendance automation logic
+
+Admin master panel design
+
+Export feature
+
+Deployment guide
+
+⚠️ Important Rules
+
+Use ONLY:
+
+FastAPI
+
+Streamlit
+
+OAuth2
+
+PostgreSQL
+
+Must follow enterprise-grade security
+
+Must be scalable & modular
+
+Must include clean code structure
+
+🎯 Final Instruction to AI
+
+Build this as a real enterprise-grade system, not a demo.
+Follow best practices in:
+
+Security
+
+Clean architecture
+
+Role-based access
+
+Database normalization
+
+Audit logging
